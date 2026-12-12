@@ -9,7 +9,7 @@ Use [calibrated, direct writing](../../references/assertive-writing.md) for pros
 
 Use this skill for planning, generating, revising, or auditing physics figures. Keep the scientific meaning and source provenance explicit while applying the PRL-oriented local defaults.
 
-For scientific schematics, apparatus/model diagrams, control loops and method flowcharts, use `prl-schematics` and [schematic design](../../references/prl-schematics.md): built-in image model → PNG → editable PPTX is the default. A mixed Fig. 1 combines that workflow with the quantitative-panel rules below. Pure diagrams do not require a data-table figure specification.
+Use `prl-flowcharts` for [steps and control loops](../../references/prl-flowcharts.md) and `prl-schematics` for [physical layouts](../../references/prl-schematics.md). Both use the built-in image model first, then reconstruct an editable PPTX. Only quantitative panels require the data contract.
 
 ## Workflow
 

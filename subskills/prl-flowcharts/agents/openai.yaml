@@ -1,0 +1,6 @@
+interface:
+  display_name: "PRL Flowcharts"
+  short_description: "Design scientific flowcharts and editable diagrams"
+  default_prompt: "Use $prl-flowcharts to turn my supplied steps and feedback into a model-generated PNG and an editable PPTX."
+policy:
+  allow_implicit_invocation: true

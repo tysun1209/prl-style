@@ -17,6 +17,7 @@ import subprocess
 import tempfile
 
 from PIL import Image
+from diagram_audit import resolution, raster_checks, check_page, compare
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE, MSO_CONNECTOR_TYPE, MSO_SHAPE_TYPE
@@ -251,7 +252,7 @@ def inspect_pptx(path):
             'all_primary_objects_native': counts['raster'] == 0}
 
 
-def render_preview(pptx, output, office, dpi=600):
+def render_preview(pptx, output, office, dpi=600, size=None):
     import pymupdf as fitz
     if not isinstance(dpi, int) or not 36 <= dpi <= 2400:
         raise ValueError('dpi must be an integer from 36 to 2400')
@@ -268,41 +269,62 @@ def render_preview(pptx, output, office, dpi=600):
         if proc.returncode or not pdf.is_file():
             raise RuntimeError('PPTX rendering failed: ' + proc.stdout[-1500:] + proc.stderr[-1500:])
         with fitz.open(pdf) as doc:
-            doc[0].get_pixmap(dpi=dpi, alpha=False).save(str(output))
+            if size is None:
+                size = [x*25.4/72 for x in (doc[0].rect.width, doc[0].rect.height)]
+            check = check_page(doc[0], size, dpi, output)
             fonts = sorted({r[3] for r in doc[0].get_fonts()})
             text = doc[0].get_text()
-    return {'status': 'rendered_not_visually_reviewed', 'engine': str(executable),
+    return {'status': 'rendered_not_visually_reviewed', 'engine': str(executable), 'resolution': check,
             'dpi': dpi, 'path': str(output), 'sha256': sha256(output), 'fonts': fonts,
             'extracted_text': text}
 
 
-def build(scene_path, output, *, office=None, dpi=600):
-    scene_path, output = Path(scene_path).resolve(), Path(output).resolve()
-    if output.suffix.lower() != '.pptx':
-        raise ValueError('output must end in .pptx')
-    scene = json.loads(scene_path.read_text(encoding='utf-8'))
-    source = validate_scene(scene, scene_path.parent)
+def make_presentation(scene, source, base):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Mm(scene['width_mm']), Mm(scene['height_mm'])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.name = 'Editable reconstruction'
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = rgb(scene.get('background', '#FFFFFF'))
-    add_objects(slide.shapes, scene['objects'], scene_path.parent)
+    add_objects(slide.shapes, scene['objects'], base)
     slide.notes_slide.notes_text_frame.text = scene.get('caption', '') + '\nImage-guided native-object reconstruction.\n' + json.dumps(scene.get('provenance', {}), ensure_ascii=False)
     reference = prs.slides.add_slide(prs.slide_layouts[6])
     reference.name = 'Model-generated PNG — visual reference only'
     image = reference.shapes.add_picture(str(source), 0, 0, width=prs.slide_width, height=prs.slide_height)
     image.name = 'Reference PNG (not editable scientific objects)'
     reference.notes_slide.notes_text_frame.text = 'Original model-generated visual reference. Edit native objects on slide 1. Source SHA256: ' + sha256(source)
+    return prs
+
+
+def build(scene_path, output, *, office=None, dpi=600, landmarks=None):
+    scene_path, output = Path(scene_path).resolve(), Path(output).resolve()
+    if output.suffix.lower() != '.pptx':
+        raise ValueError('output must end in .pptx')
+    scene = json.loads(scene_path.read_text(encoding='utf-8'))
+    source = validate_scene(scene, scene_path.parent)
+    size = [scene['width_mm'], scene['height_mm']]
+    with Image.open(source) as original:
+        native = resolution(original.size, size, dpi)
+    embedded = raster_checks(walk(scene['objects']), scene_path.parent, dpi)
+    preview_path = output.with_suffix('.preview.png')
+    protected = [source.resolve(), scene_path] + [resolve_asset(scene_path.parent, o['path']).resolve()
+        for o in walk(scene['objects']) if o['kind']=='raster']
+    if landmarks:
+        protected.append(Path(landmarks).resolve())
+    if any(p.resolve() in protected for p in [output, preview_path, output.with_suffix('.export.json')]):
+        raise ValueError('Output collision with a reconstruction input')
+    prs = make_presentation(scene, source, scene_path.parent)
     output.parent.mkdir(parents=True, exist_ok=True)
     prs.save(output)
     with Image.open(source) as image:
         pixels = list(image.size)
-    report = {'pptx': str(output), 'pptx_sha256': sha256(output),
+    report = {'native_resolution': native, 'embedded_resolution': embedded,
+              'export_passed': False,
+              'comparison': compare(scene, source, prs, output, landmarks=landmarks),
+              'pptx': str(output), 'pptx_sha256': sha256(output),
               'scene_sha256': sha256(scene_path), 'source_png_sha256': sha256(source),
               'source_pixels': pixels, 'target_width_mm': scene['width_mm'],
-              'source_effective_dpi': round(pixels[0] * 25.4 / scene['width_mm'], 2),
+              'source_effective_dpi': round(native['effective_dpi'], 2),
               'source_pixels_modified': False, 'reconstruction_method': 'agent-authored semantic scene',
               'structure': inspect_pptx(output), 'retained_raster': [o['id'] for o in walk(scene['objects']) if o['kind'] == 'raster'],
               'relations': [{k: o[k] for k in ('id', 'from', 'to', 'meaning') if k in o}
@@ -314,7 +336,11 @@ def build(scene_path, output, *, office=None, dpi=600):
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if office:
         try:
-            report['preview'] = render_preview(output, output.with_suffix('.preview.png'), office, dpi)
+            report['preview'] = render_preview(output, preview_path, office, dpi, size)
+            report['comparison'] = compare(scene, source, prs, output, preview_path, landmarks)
+            report['export_passed'] = bool(report['preview']['resolution']['passed']
+                and all(r['passed'] for r in embedded.values())
+                and report['comparison']['structural_and_landmark_pass'])
         except Exception as error:
             report['preview'] = {'status': 'render_failed', 'error': str(error)}
             report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -329,8 +355,16 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--office', help='LibreOffice/soffice executable; renders the actual PPTX for review')
     parser.add_argument('--dpi', type=int, default=600)
+    parser.add_argument('--landmarks', type=Path, help='Independent original PNG pixel annotations')
+    parser.add_argument('--require-native', action='store_true', help='Fail if original pixels are insufficient')
+    parser.add_argument('--require-export', action='store_true', help='Require actual slide render and resolution checks')
     args = parser.parse_args()
-    print(json.dumps(build(args.scene, args.output, office=args.office, dpi=args.dpi), ensure_ascii=False, indent=2))
+    report = build(args.scene, args.output, office=args.office, dpi=args.dpi, landmarks=args.landmarks)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if (not report['comparison']['structural_and_landmark_pass']
+            or args.require_native and not report['native_resolution']['passed']
+            or args.require_export and not report['export_passed']):
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

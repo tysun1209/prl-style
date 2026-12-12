@@ -1,0 +1,292 @@
+{
+  "source_sha256": "4a46d48d190e4cd8550b3f40c32b6c6b4591f4ae4a759658b5302192d8f3512c",
+  "objects": {
+    "channel": {
+      "box_px": [
+        23,
+        322,
+        1072,
+        679
+      ]
+    },
+    "particle": {
+      "box_px": [
+        101,
+        485,
+        152,
+        536
+      ]
+    },
+    "obstacle-1": {
+      "box_px": [
+        333,
+        406,
+        441,
+        514
+      ]
+    },
+    "obstacle-2": {
+      "box_px": [
+        517,
+        500,
+        612,
+        595
+      ]
+    },
+    "obstacle-3": {
+      "box_px": [
+        666,
+        401,
+        778,
+        513
+      ]
+    },
+    "target": {
+      "box_px": [
+        920,
+        457,
+        994,
+        532
+      ]
+    },
+    "controller-box": {
+      "box_px": [
+        1188,
+        143,
+        1702,
+        410
+      ]
+    },
+    "environment-box": {
+      "box_px": [
+        1171,
+        605,
+        1713,
+        827
+      ]
+    },
+    "environment-particle": {
+      "box_px": [
+        1259,
+        726,
+        1309,
+        776
+      ]
+    },
+    "environment-obstacle": {
+      "box_px": [
+        1402,
+        702,
+        1493,
+        793
+      ]
+    },
+    "environment-target": {
+      "box_px": [
+        1564,
+        705,
+        1640,
+        781
+      ]
+    },
+    "particle-label": {
+      "box_px": [
+        49,
+        354,
+        322,
+        398
+      ],
+      "text": "Active particle"
+    },
+    "obstacles-label": {
+      "box_px": [
+        474,
+        277,
+        659,
+        310
+      ],
+      "text": "Obstacles"
+    },
+    "target-label": {
+      "box_px": [
+        927,
+        357,
+        1049,
+        397
+      ],
+      "text": "Target"
+    },
+    "controller-title": {
+      "box_px": [
+        1334,
+        162,
+        1559,
+        201
+      ],
+      "text": "Controller"
+    },
+    "environment-title": {
+      "box_px": [
+        1304,
+        626,
+        1590,
+        661
+      ],
+      "text": "Environment"
+    },
+    "reward-label": {
+      "box_px": [
+        1110,
+        485,
+        1244,
+        514
+      ],
+      "text": "Reward"
+    },
+    "observation-label": {
+      "box_px": [
+        1398,
+        483,
+        1606,
+        514
+      ],
+      "text": "Observation"
+    },
+    "action-label": {
+      "box_px": [
+        1645,
+        485,
+        1755,
+        514
+      ],
+      "text": "Action"
+    },
+    "panel-a": {
+      "box_px": [
+        20,
+        111,
+        81,
+        162
+      ],
+      "text": "(a)"
+    },
+    "panel-b": {
+      "box_px": [
+        1100,
+        111,
+        1164,
+        161
+      ],
+      "text": "(b)"
+    },
+    "action": {
+      "edge_px": [
+        [
+          1630,
+          409
+        ],
+        [
+          1630,
+          605
+        ]
+      ],
+      "arrow_end": true,
+      "from": "controller",
+      "to": "environment"
+    },
+    "observation": {
+      "edge_px": [
+        [
+          1381,
+          606
+        ],
+        [
+          1381,
+          410
+        ]
+      ],
+      "arrow_end": true,
+      "from": "environment",
+      "to": "controller"
+    },
+    "reward": {
+      "edge_px": [
+        [
+          1262,
+          606
+        ],
+        [
+          1262,
+          410
+        ]
+      ],
+      "arrow_end": true,
+      "from": "environment",
+      "to": "controller"
+    },
+    "neuron-0-0": {
+      "box_px": [
+        1302,
+        233,
+        1336,
+        267
+      ]
+    },
+    "neuron-0-1": {
+      "box_px": [
+        1302,
+        288,
+        1336,
+        322
+      ]
+    },
+    "neuron-0-2": {
+      "box_px": [
+        1302,
+        344,
+        1336,
+        378
+      ]
+    },
+    "neuron-1-0": {
+      "box_px": [
+        1428,
+        226,
+        1462,
+        260
+      ]
+    },
+    "neuron-1-1": {
+      "box_px": [
+        1428,
+        288,
+        1462,
+        322
+      ]
+    },
+    "neuron-1-2": {
+      "box_px": [
+        1428,
+        346,
+        1462,
+        380
+      ]
+    },
+    "neuron-2-0": {
+      "box_px": [
+        1554,
+        258,
+        1588,
+        292
+      ]
+    },
+    "neuron-2-1": {
+      "box_px": [
+        1554,
+        319,
+        1588,
+        353
+      ]
+    }
+  }
+}

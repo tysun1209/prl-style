@@ -1,0 +1,7 @@
+{
+  "schema": "prl-distribution-manifest-1",
+  "files": {
+    "SKILL.md": "fb3b6b5607abff86727bc5cfcf0f63ddc31317fa50881aa5cfd0943e048d23d5",
+    "agents/openai.yaml": "7322449d1f039fc4e509a5fbb14dc600b1d2e488cd91cdaa5f34910e720f0d09"
+  }
+}

@@ -1,0 +1,670 @@
+{
+ "version": 2,
+ "patterns": {
+  "particle": {
+   "kind": "science",
+   "ids": [
+    "N23-1",
+    "N24-1A",
+    "N26-1",
+    "X13-1"
+   ],
+   "design": "Keep the moving body as the focal point. Give it open space along its direction. Use a broad upper-left highlight, fine engraved contours and a narrow soft contact shadow on grounded matter only. A continuous outline locates the body. Use a dashed path only for a supplied trajectory. Keep finite radius clearances visible.",
+   "review": [
+    "核对边界、半径和路径间隙",
+    "区别切向运动、力和轨迹",
+    "悬浮物不能出现接地阴影"
+   ]
+  },
+  "apparatus": {
+   "kind": "science",
+   "ids": [
+    "N12-2",
+    "N18-1",
+    "G0036",
+    "G0441b",
+    "X08-2"
+   ],
+   "design": "Use a common axonometric or side view. Trace the path through actual components in order. Use a cut edge or fine hatch to indicate solid thickness. Place a single local detail only if needed to resolve an occluded interface. Keep projected geometry and vanishing directions consistent.",
+   "review": [
+    "沿光路逐件核对",
+    "检查剖切、支撑与接触",
+    "避免渐变冒充测量场"
+   ]
+  },
+  "mechanism": {
+   "kind": "science",
+   "ids": [
+    "N19-1",
+    "N20-2",
+    "N40-1",
+    "G0799a"
+   ],
+   "design": "Show a comparable view across states. Register the static boundaries and highlight only the changing geometry. Separate material from vectors using neutral contours, light areas and small saturated accents. Preserve handedness.",
+   "review": [
+    "核对手性、层序与投影",
+    "保留同物同色",
+    "检查引线终点"
+   ]
+  },
+  "pipeline": {
+   "kind": "flow",
+   "ids": [
+    "C14-1",
+    "N42-2",
+    "C49-2",
+    "C22-2",
+    "G0049",
+    "G0171",
+    "G0790",
+    "G0422"
+   ],
+   "design": "Use a single reading axis. Represent intermediate states by compact physical or mathematical glyphs when supplied. Put transformations in the gaps. Align parallel inputs and leave the largest unbroken interval to the most important operation. Omit redundant containers.",
+   "review": [
+    "从输入走到输出",
+    "检查同层基线",
+    "消除重复容器和无意义图标"
+   ]
+  },
+  "branch": {
+   "kind": "flow",
+   "ids": [
+    "C21-1",
+    "C24-2",
+    "N25-1",
+    "C16-1",
+    "G0441a",
+    "C30-1"
+   ],
+   "design": "Start parallel alternatives at a shared point. Align their like stages in columns and use the same scale. Attach each supplied condition at its branch origin. Reserve an outer lane for a retry path only when specified.",
+   "review": [
+    "核对条件和去向",
+    "检查分支是否误合并",
+    "确认停止条件来自输入"
+   ]
+  },
+  "architecture": {
+   "kind": "flow",
+   "ids": [
+    "C24-3",
+    "C28-2",
+    "C25-2",
+    "C40-3",
+    "C17-1",
+    "N36-1a",
+    "G0209"
+   ],
+   "design": "Show the actual representation at each stage. Use small registered planes for feature stacks, clean contour glyphs or narrow matrix strips for abstract transforms. Align parallel heads and outputs. A shared stage appears once. Keep explicit links only, with white gaps between stages. No stock neural-network icon or redundant module shell.",
+   "review": [
+    "共享层只画一次",
+    "分别追踪各支路",
+    "示意层片不代表未提供的层数",
+    "训练信号不可混入推理路径"
+   ]
+  },
+  "loop": {
+   "kind": "flow",
+   "ids": [
+    "N04-3",
+    "C29-1",
+    "X11-1",
+    "C06-1",
+    "C10-2",
+    "G0421",
+    "G0707a",
+    "G0172",
+    "G0365",
+    "G1024c"
+   ],
+   "design": "Arrange the shortest forward chain above a dedicated return lane. Route different quantities through distinct ports. Set short labels beside long straight runs. Keep one thin outline per abstract controller and leave the interior white. Never use a decorative shadow on logic nodes.",
+   "review": [
+    "反馈回到正确对象",
+    "独立追踪每个信号",
+    "区分实线与虚线含义"
+   ]
+  },
+  "hybrid": {
+   "kind": "both",
+   "ids": [
+    "N34-1",
+    "X01-1",
+    "N24-1",
+    "X02-1",
+    "X07-1",
+    "N36-1d",
+    "N27-1",
+    "X04-1",
+    "G0142",
+    "G0017",
+    "G0734"
+   ],
+   "design": "Let the physical scene itself act as the environment. Give it the broad upper band. Connect a compact control element below at distinct, scientifically meaningful ports. Reserve separate return lanes aligned with the body, sensor and goal. Put fine material hatching on solids only, a shared upper-left light on curved bodies, and flat ink on logic. Leave the scene open and white. No repeated miniature or separate panel for the same system.",
+   "review": [
+    "物理场景是否只出现一次",
+    "逐一检查动作、观测、奖励的起点终点",
+    "检查物理运动和信息传递是否能分别读出"
+   ]
+  }
+ },
+ "sources": {
+  "N34-1": {
+   "journal": "Communications Physics",
+   "year": "2022",
+   "doi": "10.1038/s42005-022-00935-x",
+   "fig": "1",
+   "url": "https://www.nature.com/articles/s42005-022-00935-x/figures/1"
+  },
+  "X01-1": {
+   "journal": "Physical Review X",
+   "year": "2025",
+   "doi": "10.1103/PhysRevX.15.021016",
+   "fig": "1",
+   "part": "b",
+   "url": "https://doi.org/10.1103/PhysRevX.15.021016"
+  },
+  "N24-1": {
+   "journal": "Nature Communications",
+   "year": "2025",
+   "doi": "10.1038/s41467-025-58125-6",
+   "fig": "1",
+   "part": "B–D",
+   "url": "https://www.nature.com/articles/s41467-025-58125-6/figures/1"
+  },
+  "N12-2": {
+   "journal": "Nature Physics",
+   "year": "2022",
+   "doi": "10.1038/s41567-022-01563-6",
+   "fig": "2",
+   "part": "a",
+   "url": "https://www.nature.com/articles/s41567-022-01563-6/figures/2"
+  },
+  "X02-1": {
+   "journal": "Physical Review X",
+   "year": "2023",
+   "doi": "10.1103/PhysRevX.13.021023",
+   "fig": "1",
+   "part": "a",
+   "url": "https://doi.org/10.1103/PhysRevX.13.021023"
+  },
+  "N04-3": {
+   "journal": "Nature Physics",
+   "year": "2026",
+   "doi": "10.1038/s41567-026-03431-z",
+   "fig": "3",
+   "part": "a",
+   "url": "https://www.nature.com/articles/s41567-026-03431-z/figures/3"
+  },
+  "C14-1": {
+   "journal": "CoRL",
+   "year": "2022",
+   "fig": "1",
+   "url": "https://proceedings.mlr.press/v205/otto23a.html"
+  },
+  "C29-1": {
+   "journal": "ICML",
+   "year": "2024",
+   "fig": "1",
+   "url": "https://proceedings.mlr.press/v235/park24i.html"
+  },
+  "N23-1": {
+   "journal": "Nature Communications",
+   "year": "2021",
+   "doi": "10.1038/s41467-021-27015-y",
+   "fig": "1",
+   "url": "https://www.nature.com/articles/s41467-021-27015-y/figures/1"
+  },
+  "N18-1": {
+   "journal": "Nature Physics",
+   "year": "2024",
+   "doi": "10.1038/s41567-024-02405-3",
+   "fig": "1",
+   "part": "a–b",
+   "url": "https://www.nature.com/articles/s41567-024-02405-3/figures/1"
+  },
+  "X13-1": {
+   "journal": "Physical Review X",
+   "year": "2026",
+   "doi": "10.1103/sf48-3p1f",
+   "fig": "1",
+   "part": "d–e",
+   "url": "https://doi.org/10.1103/sf48-3p1f"
+  },
+  "N19-1": {
+   "journal": "Nature Physics",
+   "year": "2025",
+   "doi": "10.1038/s41567-025-02783-2",
+   "fig": "1",
+   "part": "b",
+   "url": "https://www.nature.com/articles/s41567-025-02783-2/figures/1"
+  },
+  "X07-1": {
+   "journal": "Physical Review X",
+   "year": "2022",
+   "doi": "10.1103/PhysRevX.12.011020",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/PhysRevX.12.011020"
+  },
+  "C21-1": {
+   "journal": "NeurIPS",
+   "year": "2024",
+   "fig": "1",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b589d92785e39486e978fa273d0dc343-Abstract-Conference.html"
+  },
+  "N26-1": {
+   "journal": "Nature Communications",
+   "year": "2026",
+   "doi": "10.1038/s41467-026-77281-x",
+   "fig": "1",
+   "part": "a–b",
+   "url": "https://www.nature.com/articles/s41467-026-77281-x/figures/1"
+  },
+  "N36-1d": {
+   "journal": "Nature",
+   "year": "2022",
+   "doi": "10.1038/s41586-021-04301-9",
+   "fig": "1",
+   "part": "d–h",
+   "url": "https://www.nature.com/articles/s41586-021-04301-9/figures/1"
+  },
+  "N36-1a": {
+   "journal": "Nature",
+   "year": "2022",
+   "doi": "10.1038/s41586-021-04301-9",
+   "fig": "1",
+   "part": "a–c",
+   "url": "https://www.nature.com/articles/s41586-021-04301-9/figures/1"
+  },
+  "N27-1": {
+   "journal": "Nature Communications",
+   "year": "2026",
+   "doi": "10.1038/s41467-026-72408-6",
+   "fig": "1",
+   "part": "B",
+   "url": "https://www.nature.com/articles/s41467-026-72408-6/figures/1"
+  },
+  "N25-1": {
+   "journal": "Nature Communications",
+   "year": "2025",
+   "doi": "10.1038/s41467-025-58092-y",
+   "fig": "1",
+   "part": "C",
+   "url": "https://www.nature.com/articles/s41467-025-58092-y/figures/1"
+  },
+  "N24-1A": {
+   "journal": "Nature Communications",
+   "year": "2025",
+   "doi": "10.1038/s41467-025-58125-6",
+   "fig": "1",
+   "part": "A",
+   "url": "https://www.nature.com/articles/s41467-025-58125-6/figures/1"
+  },
+  "N40-1": {
+   "journal": "Nature Machine Intelligence",
+   "year": "2023",
+   "doi": "10.1038/s42256-023-00701-w",
+   "fig": "1",
+   "url": "https://www.nature.com/articles/s42256-023-00701-w/figures/1"
+  },
+  "N20-2": {
+   "journal": "Nature Physics",
+   "year": "2026",
+   "doi": "10.1038/s41567-026-03317-0",
+   "fig": "2",
+   "url": "https://www.nature.com/articles/s41567-026-03317-0/figures/2"
+  },
+  "X04-1": {
+   "journal": "Physical Review X",
+   "year": "2022",
+   "doi": "10.1103/PhysRevX.12.011059",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/PhysRevX.12.011059"
+  },
+  "X08-2": {
+   "journal": "Physical Review X",
+   "year": "2024",
+   "doi": "10.1103/PhysRevX.14.031043",
+   "fig": "2",
+   "url": "https://doi.org/10.1103/PhysRevX.14.031043"
+  },
+  "X11-1": {
+   "journal": "Physical Review X",
+   "year": "2022",
+   "doi": "10.1103/PhysRevX.12.031034",
+   "fig": "1",
+   "part": "a",
+   "url": "https://doi.org/10.1103/PhysRevX.12.031034"
+  },
+  "C06-1": {
+   "journal": "NeurIPS",
+   "year": "2023",
+   "fig": "1",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/99766cda865be123d55a1d9666c7b9fc-Abstract-Conference.html"
+  },
+  "C10-2": {
+   "journal": "ICCV",
+   "year": "2025",
+   "fig": "2",
+   "part": "右上主动感知回路",
+   "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Qin_Active_Perception_Meets_Rule-Guided_RL_A_Two-Phase_Approach_for_Precise_ICCV_2025_paper.pdf"
+  },
+  "C16-1": {
+   "journal": "ICML",
+   "year": "2023",
+   "fig": "1",
+   "url": "https://proceedings.mlr.press/v202/uchendu23a.html"
+  },
+  "C17-1": {
+   "journal": "ICML",
+   "year": "2023",
+   "fig": "1",
+   "url": "https://proceedings.mlr.press/v202/liu23l.html"
+  },
+  "C22-2": {
+   "journal": "CoRL",
+   "year": "2023",
+   "fig": "2",
+   "url": "https://proceedings.mlr.press/v229/chen23a.html"
+  },
+  "C24-2": {
+   "journal": "CoRL",
+   "year": "2023",
+   "fig": "2",
+   "url": "https://proceedings.mlr.press/v229/zhang23i.html"
+  },
+  "C24-3": {
+   "journal": "CoRL",
+   "year": "2023",
+   "fig": "3",
+   "url": "https://proceedings.mlr.press/v229/zhang23i.html"
+  },
+  "C25-2": {
+   "journal": "CoRL",
+   "year": "2023",
+   "fig": "2",
+   "part": "Train",
+   "url": "https://proceedings.mlr.press/v229/defazio23a.html"
+  },
+  "C28-2": {
+   "journal": "ICML",
+   "year": "2024",
+   "fig": "2",
+   "url": "https://proceedings.mlr.press/v235/springenberg24a.html"
+  },
+  "C30-1": {
+   "journal": "ICML",
+   "year": "2024",
+   "fig": "1",
+   "url": "https://proceedings.mlr.press/v235/chen24g.html"
+  },
+  "C40-3": {
+   "journal": "ICML",
+   "year": "2025",
+   "fig": "3",
+   "url": "https://proceedings.mlr.press/v267/escoriza25a.html"
+  },
+  "C49-2": {
+   "journal": "ICML",
+   "year": "2024",
+   "fig": "2",
+   "url": "https://proceedings.mlr.press/v235/miao24a.html"
+  },
+  "N42-2": {
+   "journal": "Nature Machine Intelligence",
+   "year": "2025",
+   "doi": "10.1038/s42256-025-01054-2",
+   "fig": "2",
+   "part": "a",
+   "url": "https://www.nature.com/articles/s42256-025-01054-2/figures/2"
+  },
+  "G0142": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.063802",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/physrevlett.134.063802"
+  },
+  "G0172": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.200603",
+   "fig": "2",
+   "url": "https://doi.org/10.1103/physrevlett.134.200603"
+  },
+  "G0365": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.131.063801",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/physrevlett.131.063801"
+  },
+  "G0421": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.020601",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/physrevlett.134.020601"
+  },
+  "G0790": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.129.098102",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/physrevlett.129.098102"
+  },
+  "G0799a": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.131.050601",
+   "fig": "1",
+   "part": "a",
+   "url": "https://doi.org/10.1103/physrevlett.131.050601",
+   "use": "仅用作状态间跃迁箭头的参考。保留初始流程分类，不作为反馈回路证据。"
+  },
+  "G0441a": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.184001",
+   "fig": "1",
+   "part": "a",
+   "url": "https://doi.org/10.1103/physrevlett.134.184001"
+  },
+  "G0441b": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.184001",
+   "fig": "1",
+   "part": "b",
+   "url": "https://doi.org/10.1103/physrevlett.134.184001"
+  },
+  "G0707a": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.127.190403",
+   "fig": "1",
+   "part": "a",
+   "url": "https://doi.org/10.1103/physrevlett.127.190403"
+  },
+  "G0017": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/3bvs-ymd7",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/3bvs-ymd7"
+  },
+  "G0036": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/5xd9-4tjj",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/5xd9-4tjj"
+  },
+  "G0049": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/7bqn-y2d7",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/7bqn-y2d7"
+  },
+  "G0171": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.200603",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/physrevlett.134.200603"
+  },
+  "G0209": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/w6t7-9txs",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/w6t7-9txs"
+  },
+  "G0422": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.134.020601",
+   "fig": "2",
+   "url": "https://doi.org/10.1103/physrevlett.134.020601"
+  },
+  "G0734": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.132.197301",
+   "fig": "1",
+   "url": "https://doi.org/10.1103/physrevlett.132.197301"
+  },
+  "G1024c": {
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/physrevlett.122.075001",
+   "fig": "2",
+   "part": "c",
+   "url": "https://doi.org/10.1103/physrevlett.122.075001"
+  }
+ },
+ "metrics": {
+  "science": {
+   "n": 12,
+   "summary": {
+    "white": [
+     64.8,
+     69.9,
+     76.9
+    ],
+    "cx": [
+     49.6,
+     51.1,
+     52.4
+    ],
+    "cy": [
+     50.5,
+     52.1,
+     54.8
+    ],
+    "chroma": [
+     4.4,
+     6.2,
+     8.5
+    ],
+    "span_x": [
+     92.9,
+     95.4,
+     96.6
+    ],
+    "span_y": [
+     89.2,
+     90.1,
+     93.9
+    ]
+   }
+  },
+  "flow": {
+   "n": 32,
+   "summary": {
+    "white": [
+     64.6,
+     73.2,
+     79.8
+    ],
+    "cx": [
+     45.8,
+     50.4,
+     52.0
+    ],
+    "cy": [
+     45.0,
+     47.3,
+     50.9
+    ],
+    "chroma": [
+     4.7,
+     7.6,
+     11.8
+    ],
+    "span_x": [
+     92.6,
+     95.4,
+     96.8
+    ],
+    "span_y": [
+     89.9,
+     92.7,
+     95.3
+    ]
+   }
+  },
+  "both": {
+   "n": 11,
+   "summary": {
+    "white": [
+     62.9,
+     73.8,
+     84.0
+    ],
+    "cx": [
+     53.1,
+     54.3,
+     55.4
+    ],
+    "cy": [
+     50.2,
+     52.6,
+     57.6
+    ],
+    "chroma": [
+     3.7,
+     7.4,
+     16.7
+    ],
+    "span_x": [
+     93.5,
+     94.6,
+     96.7
+    ],
+    "span_y": [
+     93.9,
+     95.0,
+     96.0
+    ]
+   }
+  },
+  "all": {
+   "n": 55,
+   "summary": {
+    "white": [
+     64.4,
+     72.5,
+     80.0
+    ],
+    "cx": [
+     47.3,
+     51.3,
+     53.6
+    ],
+    "cy": [
+     46.3,
+     50.2,
+     53.7
+    ],
+    "chroma": [
+     4.4,
+     7.4,
+     13.0
+    ],
+    "span_x": [
+     92.8,
+     95.0,
+     96.8
+    ],
+    "span_y": [
+     90.0,
+     93.4,
+     95.3
+    ]
+   }
+  }
+ }
+}
